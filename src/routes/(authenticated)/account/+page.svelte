@@ -46,7 +46,7 @@
   <p class="error">{updatePasswordResult.error}</p>
 {/if}
 
-<p>
+<div>
   <button class="link-btn" onclick={() => (showForm = showForm !== "email" ? "email" : undefined)}>
     Change E-Mail
   </button>
@@ -58,11 +58,11 @@
   </button>
 
   <br />
-  <a class="link-btn" href={resolve("logout")}>Logout</a>
-</p>
+  <form action={resolve("logout")} method="POST"><button type="submit" class="link-btn">Logout</button></form>
+</div>
 
 {#if showForm === "email"}
-  <form transition:slide {...updateEmail} class="flex flex-col items-center gap-2 text-left">
+  <form transition:slide {...updateEmail} class="mt-4 flex flex-col items-center gap-2 text-left">
     <p class="text-xs">Current E-Mail Address:<br />{data.email}</p>
     <label>
       Password:<br />
@@ -75,7 +75,7 @@
     <input type="submit" value="Confirm" />
   </form>
 {:else if showForm === "password"}
-  <form transition:slide {...updatePassword} class="flex flex-col items-center gap-2 text-left">
+  <form transition:slide {...updatePassword} class="mt-4 flex flex-col items-center gap-2 text-left">
     <label>
       Old Password:<br />
       <input required {...updatePassword.fields._old_password.as("password")} />

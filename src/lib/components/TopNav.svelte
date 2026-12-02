@@ -27,7 +27,7 @@
         Logged in as
         <a href={resolve("/(authenticated)/account")}>{page.data.loggedIn}</a>
         <br />
-        <a href={resolve("logout")}>Logout</a>
+        <form action={resolve("logout")} method="POST"><button type="submit" class="link">Logout</button></form>
       </div>
     {:else}
       <a href={resolve("login")}>Login</a>

@@ -73,7 +73,11 @@ export const getPlayerList = query(async () => {
 
 export const viewAgeUpload = form(
   v.object({
-    ageName: v.pipe(v.string(), v.nonEmpty()),
+    ageName: v.pipe(
+      v.string(),
+      v.transform((x) => basename(x)),
+      v.nonEmpty(),
+    ),
   }),
   async ({ ageName }) => {
     requireAdmin();
@@ -111,15 +115,29 @@ export const viewAgeUpload = form(
   },
 );
 
-export const copyAgeFile = command(v.string(), async (ageName) => {
-  requireAdmin();
-  copyFileSync(`${AGEUPLOAD_DIR}/${ageName}.age`, `${AGES_DIR}/${ageName}.age`);
-});
+export const copyAgeFile = command(
+  v.pipe(
+    v.string(),
+    v.transform((x) => basename(x)),
+    v.nonEmpty(),
+  ),
+  async (ageName) => {
+    requireAdmin();
+    copyFileSync(`${AGEUPLOAD_DIR}/${ageName}.age`, `${AGES_DIR}/${ageName}.age`);
+  },
+);
 
-export const copySdlFile = command(v.string(), async (ageName) => {
-  requireAdmin();
-  copyFileSync(`${AGEUPLOAD_DIR}/${ageName}.sdl`, `${SDL_DIR}/${ageName}.sdl`);
-});
+export const copySdlFile = command(
+  v.pipe(
+    v.string(),
+    v.transform((x) => basename(x)),
+    v.nonEmpty(),
+  ),
+  async (ageName) => {
+    requireAdmin();
+    copyFileSync(`${AGEUPLOAD_DIR}/${ageName}.sdl`, `${SDL_DIR}/${ageName}.sdl`);
+  },
+);
 
 export const restartDirtsand = command(async () => {
   requireAdmin();

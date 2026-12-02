@@ -11,13 +11,13 @@ export const uploadAge = form(
     agefile: v.pipe(
       v.file(),
       v.maxSize(100_000, "Age file too large!"),
-      v.check((x) => !x.name.includes('"'), "WTF!?"),
+      v.check((x) => x.name.match(/^[\w -]+\.age$/) !== null, "Invalid filename!"),
     ),
     sdlfile: v.optional(
       v.pipe(
         v.file(),
         v.maxSize(100_000, "SDL file too large!"),
-        v.check((x) => !x.name.includes('"'), "WTF!?"),
+        v.check((x) => x.name.match(/^[\w -]+\.sdl$/) !== null, "Invalid filename!"),
       ),
     ),
     dlLink: v.optional(v.union([v.literal(""), v.pipe(v.string(), v.url("Not a valid URL!"))])),

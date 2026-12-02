@@ -1,6 +1,7 @@
 import * as v from "valibot";
 import { command, form, query } from "$app/server";
 import {
+  banUser,
   createSequencePrefix,
   deleteSequencePrefix,
   getAllPlayers,
@@ -178,5 +179,17 @@ export const updateFanAgeLink = form(
     requireAdmin();
     if (!(await setFanAgeLink(seqPrefix, link))) return { error: "Failed to change URL." };
     return { success: "URL set." };
+  },
+);
+
+export const toggleBanUser = form(
+  v.object({
+    username: v.pipe(v.string(), v.nonEmpty()),
+  }),
+  async ({ username }) => {
+    requireAdmin();
+    const result = await banUser(username);
+    if (!result) return { error: "Failed to toggle ban on user." };
+    return { success: `User ${username} ${result.banned ? "banned" : "unbanned"}.` };
   },
 );

@@ -196,8 +196,9 @@ export async function getAllPlayers() {
       Location: string;
       UserName: string;
       InstanceId: string;
+      AcctFlags: number;
     }[]
-  >`SELECT p."PlayerIdx", p."PlayerName", n."Int32_1" as "Online", n."String64_1" as "Location", wa."name" as "UserName", n."Uuid_1" as "InstanceId"
+  >`SELECT p."PlayerIdx", p."PlayerName", n."Int32_1" as "Online", n."String64_1" as "Location", wa."name" as "UserName", n."Uuid_1" as "InstanceId", a."AcctFlags"
       FROM auth."Players" p
       JOIN auth."Accounts" a ON a."AcctUuid" = p."AcctUuid"
       LEFT JOIN web."Accounts" wa ON lower(wa."name") = lower(a."Login")
@@ -251,7 +252,8 @@ export async function createSequencePrefix(prefix: number, age: string) {
 export async function deleteSequencePrefix(prefix: number) {
   if (!sql) return false;
   try {
-    await sql`DELETE FROM web."SequencePrefixes" WHERE "seqPrefix" = ${prefix}`;
+    const r = await sql`DELETE FROM web."SequencePrefixes" WHERE "seqPrefix" = ${prefix}`;
+    if (!r.count) return false;
   } catch {
     return false;
   }
@@ -261,9 +263,25 @@ export async function deleteSequencePrefix(prefix: number) {
 export async function setFanAgeLink(prefix: number, link: string) {
   if (!sql) return false;
   try {
-    await sql`UPDATE web."SequencePrefixes" SET "link" = ${link} WHERE "seqPrefix" = ${prefix}`;
+    const r = await sql`UPDATE web."SequencePrefixes" SET "link" = ${link} WHERE "seqPrefix" = ${prefix}`;
+    if (!r.count) return false;
   } catch {
     return false;
   }
   return true;
+}
+
+export async function banUser(name: string) {
+  if (!sql) return false;
+  try {
+    const r = await sql<
+      {
+        AcctFlags: number;
+      }[]
+    >`UPDATE auth."Accounts" SET "AcctFlags" = "AcctFlags" # 65536 WHERE LOWER("Login") = LOWER(${name}) RETURNING *`;
+    if (!r.length) return false;
+    return { banned: r[0].AcctFlags & 0x10000 };
+  } catch {
+    return false;
+  }
 }

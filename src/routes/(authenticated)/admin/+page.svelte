@@ -14,6 +14,7 @@
     getServerStatus,
     removeSequencePrefix,
     restartDirtsand,
+    toggleBanUser,
     updateFanAgeLink,
     viewAgeUpload,
   } from "./admin.remote";
@@ -128,6 +129,9 @@
             {#each avatars as avatar (avatar.PlayerIdx)}
               <div class="flex flex-wrap items-center gap-4">
                 <div>{avatar.Online ? "🟢" : "🔴"} {avatar.PlayerName} ({avatar.UserName})</div>
+                {#if avatar.AcctFlags & 0x10000}
+                  <div class="text-red-400">ACCOUNT BANNED</div>
+                {/if}
                 <div class="text-xs text-slate-500">(KI# {avatar.PlayerIdx})</div>
                 {#if avatar.Online && avatar.Location}
                   <div class="text-xs text-slate-500">
@@ -265,6 +269,28 @@
             Sequence Prefix: <input class="w-32" required {...removeSequencePrefix.fields.seqPrefix.as("number")} />
           </label>
           <input type="submit" value="Remove" />
+        </form>
+      </div>
+    </Card>
+  </div>
+  <div class="p-1">
+    <Card>
+      <h3>Users</h3>
+      <div class="flex flex-col text-left">
+        {#each toggleBanUser.fields.allIssues() as issue (issue.path)}
+          <p class="error">{issue.message}</p>
+        {/each}
+        {#if toggleBanUser.result?.error}
+          <p class="error">{toggleBanUser.result.error}</p>
+        {/if}
+        {#if toggleBanUser.result?.success}
+          <p class="success">{toggleBanUser.result.success}</p>
+        {/if}
+        <form {...toggleBanUser}>
+          <label>
+            User: <input required {...toggleBanUser.fields.username.as("text")} />
+          </label>
+          <input type="submit" value="Ban" />
         </form>
       </div>
     </Card>

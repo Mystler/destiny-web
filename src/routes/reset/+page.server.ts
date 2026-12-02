@@ -54,7 +54,7 @@ export const actions = {
     }
 
     const token = await forgotPasswordToken(params.output.email);
-    let mailSent = false;
+    // let mailSent = false;
 
     if (token) {
       const subject = "[DestinyURU] Password Reset";
@@ -65,14 +65,14 @@ export const actions = {
       } else {
         sendMail(params.output.email, subject, message);
       }
-      mailSent = true;
+      // mailSent = true;
     }
 
-    if (!token || !mailSent) {
-      return fail(400, {
-        error: "Could not begin reset procedures. The specified e-mail address may not exist.",
-      });
-    }
+    // if (!token || !mailSent) {
+    //   return fail(400, {
+    //     error: "Could not begin reset procedures. The specified e-mail address may not exist.",
+    //   });
+    // }
 
     return { success: true };
   },

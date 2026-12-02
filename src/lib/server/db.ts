@@ -126,7 +126,7 @@ export async function resetPassword(token: string, password: string): Promise<bo
   if (user[0]) {
     password = hash("sha1", password);
     await sql.begin((sql) => [
-      sql`UPDATE web."Accounts" SET "verify_token" = NULL AND "session_token" = NULL WHERE "id" = ${user[0].id}`,
+      sql`UPDATE web."Accounts" SET "verify_token" = NULL, "session_token" = NULL WHERE "id" = ${user[0].id}`,
       sql`UPDATE auth."Accounts" SET "PassHash" = ${password} WHERE "Login" = ${user[0].name.toLowerCase()}`,
     ]);
     return true;

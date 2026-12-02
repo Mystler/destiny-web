@@ -152,7 +152,7 @@ export const addSequencePrefix = form(
   }),
   async ({ seqPrefix, ageName }) => {
     requireAdmin();
-    if (!createSequencePrefix(seqPrefix, ageName))
+    if (!(await createSequencePrefix(seqPrefix, ageName)))
       return { error: "Failed to add sequence prefix. This one may already exist." };
     return { success: "Age added." };
   },
@@ -164,7 +164,7 @@ export const removeSequencePrefix = form(
   }),
   async ({ seqPrefix }) => {
     requireAdmin();
-    if (!deleteSequencePrefix(seqPrefix)) return { error: "Failed to remove sequence prefix." };
+    if (!(await deleteSequencePrefix(seqPrefix))) return { error: "Failed to remove sequence prefix." };
     return { success: "Age removed." };
   },
 );
@@ -176,7 +176,7 @@ export const updateFanAgeLink = form(
   }),
   async ({ seqPrefix, link }) => {
     requireAdmin();
-    if (!setFanAgeLink(seqPrefix, link)) return { error: "Failed to change URL." };
+    if (!(await setFanAgeLink(seqPrefix, link))) return { error: "Failed to change URL." };
     return { success: "URL set." };
   },
 );

@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+permissions:
+  "@sveltejs/vite-devtools-svelte":
+    skills: false
